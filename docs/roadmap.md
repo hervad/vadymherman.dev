@@ -129,6 +129,33 @@ review and approve before publishing.
   - Practices review 2026-11-27 (docs/research/2026-11-practices-review.md): in the caddy role,
     use `caddy validate` as the template task's `validate:` (same pattern as `sshd -t`); at the
     wrap-up, add a `verify.yml` with asserts and script the lab reset.
+  - Piece 6, preparation (2026-11-30; the VPS itself is the next session). Decided (ADR 0012):
+    Let's Encrypt only, named in the Caddyfile (`caddy_acme_ca`), and CAA
+    `0 issue "letsencrypt.org"` on both zones. DNS now has A records for `vadymherman.com` and
+    `www.vadymherman.com` and the CAA record on both zones; Universal SSL is disabled on both
+    (with it on, Cloudflare answered with ten CAA entries instead of one). Correction to the
+    2026-11-27 note: DNSSEC was on for `vadymherman.com` (DS present), not for
+    `vadymherman.dev`; it was enabled there on 2026-11-30 and the DS record is pending.
+    Fixed: the template's `caddy_tls_internal` test now uses `| bool` (the text `false` from
+    `-e` counted as true). Checked on the lab with `caddy adapt`: the production Caddyfile
+    parses and names one issuer; it had never been read by Caddy before.
+  - Rehearsal on a factory-fresh lab (2026-11-30, reset by the runbook, new address
+    192.168.122.81), all five roles from zero in one go: dry run as `almalinux`
+    `ok=20 changed=12 skipped=11 failed=0` with the VM unchanged afterwards (this covered the
+    Caddy dry-run path that had never run); run 1 as `almalinux` `changed=22 skipped=1`; `kai`
+    login and sudo proven; run 2 as `kai` `changed=3` (sshd `AllowUsers`, the reload, the
+    sudoers file); run 3 `changed=0`. Verified: `almalinux` refused, Caddy runs as `httpd_t`,
+    site folders `httpd_sys_content_t` after the first run, 200 over HTTP/2 and HTTP/3, 301
+    from `www.vadymherman.com` with the path kept, 308 from HTTP.
+  - For the VPS session, in this order: (1) AAAA records for `vadymherman.dev` and `www` exist
+    since 2026-11-30, but IPv6 on the VPS is unverified and the desktop has no IPv6: look on
+    the server (`ip -6 addr`) and test from outside before Caddy's first run; remove the two
+    records if it does not work. (2) Decide whether the first run uses Let's Encrypt's staging
+    service (`-e caddy_acme_ca=...`, ADR 0012). (3) Dry run, run 1 with
+    `-e ansible_user=almalinux`, prove `kai`, run 2, run 3, with a second SSH session held
+    open; then `firewall-cmd --get-default-zone`. (4) Still open: whether `dnf-automatic`
+    skips COPR packages; `dig +short DS vadymherman.dev`; a scripted lab reset with a fixed
+    address; `verify.yml`.
 - [ ] **1.4 Deploy pipeline.** Deploy job in GitHub Actions: build → precompress (brotli, gzip) →
   rsync to releases/<sha>/ → atomic symlink switch → smoke test (build SHA meta tag) → keep last 5
   releases. Separate manual "rollback" workflow. Restricted deploy key (rrsync), pinned host key.

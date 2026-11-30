@@ -118,7 +118,7 @@ footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line
 
 <div class="strip"><div class="strip-in">
   <span><b>step</b>1.3 · piece 6 (the real VPS) next</span><span><b>commit</b>c702cd8</span><span><b>lab</b>vh-lab</span><span><b>vps</b>192.99.43.201</span>
-  <span class="ok">● written 2026-10-10</span>
+  <span class="ok">● written 2026-10-10 · updated 2026-11-30</span>
 </div></div>
 
 <main class="wrap">
@@ -227,6 +227,31 @@ footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line
     </div>
     <figcaption>Solid lines exist today; dashed lines are planned (step number on the line). Ansible is highlighted because it is the current step: changes go to the lab first (1), and reach the VPS only after they pass there (2).</figcaption>
   </figure>
+</section>
+
+<section>
+  <div class="head prose">
+    <p class="label">How to read the map</p>
+    <h2>Three things travel, at different times</h2>
+    <p>The boxes on the map are shared, but three separate journeys run through them. Most confusion comes from mixing them up. Before asking "how does X get there?", ask which journey X is on.</p>
+  </div>
+  <div class="table">
+  <table>
+    <thead><tr><th>Journey</th><th>What travels</th><th>Route</th><th>When</th><th>Restaurant</th></tr></thead>
+    <tbody>
+      <tr><td>1 · Page</td><td>Your Markdown, turned into HTML</td><td class="mono">desktop → GitHub → CI → deploy (1.4) → VPS releases/&lt;sha&gt;/</td><td>Every push</td><td>Dishes are cooked in advance, inspected, then delivered to today's shelf</td></tr>
+      <tr><td>2 · Server</td><td>The server's setup</td><td class="mono">Ansible roles → lab VM → VPS</td><td>Rarely: the first setup, then changes to it</td><td>The robot fits out the building: locks, staff badges, front door</td></tr>
+      <tr><td>3 · Visitor</td><td>A request for a page</td><td class="mono">browser → DNS (name → address) → Caddy → file in current/</td><td>Every page view</td><td>A guest finds the address; the waiter hands over a ready dish</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <ul class="plain">
+    <li><b>A typo fix in a post is journey 1.</b> Ansible never carries pages; it prepares the building they are delivered to.</li>
+    <li><b>A firewall rule or a Caddy setting is journey 2.</b> A push does not apply it, and it needs no push to reach the server.</li>
+    <li><b>Hugo is not on the server.</b> The kitchen stands outside the restaurant building: pages are built on the desktop and in CI and arrive finished.</li>
+    <li><b>GitHub is the hub of journey 1, not your desktop.</b> An article written on any computer travels the same way. Comments (step 2.5) will go from the visitor's browser to GitHub Discussions and touch neither the build nor the VPS.</li>
+    <li><b>Publishing takes seconds, not milliseconds.</b> CI's build and checks took 13 to 19 seconds on 2026-11-27; the target with deploy is under two minutes. A site that builds each page on request publishes at once, but runs code and a database for every visit. This one pays once per article.</li>
+  </ul>
 </section>
 
 <section>
@@ -345,6 +370,35 @@ footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line
       <li><b>Scales to more servers.</b> The monitoring node in step 3.1 reuses base, users_ssh and firewall as they are.</li>
       <li><b>A real skill.</b> Ansible is standard in RHEL shops; Red Hat sells it as Ansible Automation Platform.</li>
     </ul>
+  </div>
+
+  <h3>One task, traced</h3>
+  <p class="prose">A playbook says which servers get which roles. A role is a folder of tasks. A task is one <b>module</b> plus its arguments: a small Python program that Ansible sends over SSH, runs on the server and removes again. Nothing of Ansible is installed on the server; it needs only SSH and Python. Below: the task "Install Caddy" on a second run.</p>
+  <pre class="term">YOUR DESKTOP (control node)                         SERVER (managed node)
+1. read inventory, variables, vault, the task
+2. pack: dnf module + {name: caddy, state: present}
+3. ────────── SSH as kai, then sudo ──────────────► 4. Python runs the module as root
+                                                    5. "is caddy installed?"  yes → change nothing
+7. print "ok"  ◄───── {"changed": false} ────────── 6. report back; the module is gone
+8. next task</pre>
+  <ul class="plain">
+    <li><b>The module is know-how, never the goods.</b> <code>dnf.py</code> is 1,282 lines of Python and holds no package. The server downloads the package itself, from the suppliers listed in its own <code>/etc/yum.repos.d/</code>. That address can be the internet, a server in your own network, or a mounted ISO.</li>
+    <li><b>The desktop thinks, the server looks.</b> Reading the YAML, opening the vault, filling in the <code>{{ }}</code> blanks and deciding <code>when:</code> happen on the desktop. Comparing the wanted state with the current one, and changing it, happen on the server: only the server knows its own state, so the module travels even when nothing will change.</li>
+    <li><b>Different is not correct.</b> Ansible asks "is this text different from the file that is there now?". It cannot read Caddy's language. Only Caddy itself, started as <code>caddy validate</code> by the task's <code>validate:</code> line, asks "can I run with this?". Its exit code is the whole answer: 0 replaces the file, anything else fails the task and the old file stays.</li>
+    <li><b>A dry run looks but never writes,</b> not even the temporary copy that <code>caddy validate</code> would read. A clean dry run therefore does not prove the Caddyfile is valid; the real run on the lab does.</li>
+  </ul>
+
+  <h3>Who installs what</h3>
+  <div class="table">
+  <table>
+    <thead><tr><th>Thing</th><th>Lives on</th><th>Installed by</th><th>Version set in</th><th>Journey</th></tr></thead>
+    <tbody>
+      <tr><td>Hugo</td><td>Desktop, CI machine</td><td><code>make tools</code>, a plain shell script</td><td class="mono">versions.env</td><td>1 · page</td></tr>
+      <tr><td>Caddy, firewalld, chrony</td><td>VPS, lab VM</td><td>Ansible modules, through the server's own dnf</td><td>The roles (<code>present</code>: install if missing, never upgrade by itself)</td><td>2 · server</td></tr>
+      <tr><td>Security updates</td><td>VPS, lab VM</td><td><code>dnf-automatic</code>, a daily timer on the server; Ansible only set it up</td><td>The distribution's advisories</td><td>2 · server</td></tr>
+      <tr><td>Finished HTML</td><td>VPS, <span class="mono">releases/&lt;sha&gt;/</span></td><td>The deploy job (step 1.4)</td><td>The Git commit</td><td>1 · page</td></tr>
+    </tbody>
+  </table>
   </div>
 </section>
 
