@@ -3,7 +3,7 @@
 # Content-Security-Policy comes in step 1.6, once every script the site uses is known.
 # Access log: the systemd journal (journalctl -u caddy). TODO(2.6): decide file vs journal for GoAccess.
 {
-{% if caddy_tls_internal %}
+{% if caddy_tls_internal | bool %}
 	# Lab only: certificates signed by Caddy's own private authority.
 	# skip_install_trust: do not try to add that authority to the server's trust store.
 	local_certs
@@ -11,6 +11,9 @@
 {% else %}
 	# Contact address the certificate authority may use (for example expiry warnings).
 	email {{ site_admin_email }}
+	# The one certificate authority to ask: Let's Encrypt (ADR 0012). Without this line Caddy
+	# falls back to a second authority, which the domain's CAA record does not allow.
+	acme_ca {{ caddy_acme_ca }}
 {% endif %}
 }
 

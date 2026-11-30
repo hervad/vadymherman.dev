@@ -9,7 +9,7 @@ the VPS uses: the official AlmaLinux 10 cloud image, configured on first boot by
 | Image | AlmaLinux-10-GenericCloud-10.2-20260817.0 | OVHcloud's AlmaLinux 10.2 |
 | First boot | cloud-init (`almalinux` user, our key, `ssh_pwauth: true`) | cloud-init (`almalinux`, emailed password) |
 | Resources | 2 vCPU, 2 GB RAM, 20 GB disk | 2 vCores, 4 GB RAM, 40 GB NVMe |
-| Address | `192.168.122.176` (libvirt `default` NAT network, DHCP) | `192.99.43.201` |
+| Address | `192.168.122.81` (libvirt `default` NAT network, DHCP) | `192.99.43.201` |
 | Inventory | `infra/ansible/inventory/local.yml` | `infra/ansible/inventory/production.yml` |
 
 Starting state verified on 2026-10-10: AlmaLinux 10.2, SELinux Enforcing, `cloud-init status: done`,
@@ -23,7 +23,7 @@ the hostname stayed `localhost` (cloud-init didn't apply it); the `base` role se
 virsh -c qemu:///system start vh-lab        # boot (about 20 s)
 virsh -c qemu:///system domifaddr vh-lab    # its IP address
 virsh -c qemu:///system shutdown vh-lab     # clean shutdown
-ssh -i ~/.ssh/vadymherman_vps -o IdentitiesOnly=yes kai@192.168.122.176
+ssh -i ~/.ssh/vadymherman_vps -o IdentitiesOnly=yes kai@192.168.122.81
 
 cd infra/ansible
 ansible vh-lab -m ansible.builtin.ping                  # lab is the default inventory → "pong"
@@ -49,10 +49,10 @@ ansible vh-lab -b -m ansible.builtin.fetch -a \
 
 # -D - prints the response headers, -o /dev/null drops the page itself
 curl -sS -D - -o /dev/null --cacert /tmp/lab-root.crt \
-  --resolve vadymherman.dev:443:192.168.122.176 https://vadymherman.dev/en/
+  --resolve vadymherman.dev:443:192.168.122.81 https://vadymherman.dev/en/
 # the same over HTTP/3 only (UDP 443)
 curl -sS -o /dev/null -w '%{http_code} HTTP/%{http_version}\n' --http3-only --cacert /tmp/lab-root.crt \
-  --resolve vadymherman.dev:443:192.168.122.176 https://vadymherman.dev/en/
+  --resolve vadymherman.dev:443:192.168.122.81 https://vadymherman.dev/en/
 
 ansible vh-lab -b -m ansible.builtin.command -a "journalctl -u caddy -n 20 --no-pager"   # Caddy's log
 ```
@@ -105,7 +105,7 @@ $V destroy vh-lab; $V undefine vh-lab --nvram 2>/dev/null || $V undefine vh-lab
 $V vol-delete --pool images vh-lab.qcow2
 $V vol-create-as images vh-lab.qcow2 20G --format qcow2 --backing-vol almalinux10-base.qcow2 --backing-vol-format qcow2
 # then step 3 again; afterwards forget the old host key and check the (possibly new) address:
-ssh-keygen -R 192.168.122.176; $V domifaddr vh-lab
+ssh-keygen -R 192.168.122.81; $V domifaddr vh-lab
 ```
 
 A new VM gets a new MAC address, so DHCP may hand out a different IP: update `local.yml` if so.

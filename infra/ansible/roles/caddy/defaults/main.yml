@@ -21,6 +21,14 @@ caddy_site_setype: httpd_sys_content_t
 # true  = Caddy's own private authority; only the lab inventory sets this.
 caddy_tls_internal: false
 
+# The one public certificate authority Caddy asks (production only; unused when
+# caddy_tls_internal is true). Named on purpose (ADR 0012): left out, Caddy uses its built-in
+# default of two authorities, and the domain's CAA record allows only this one.
+# This is the address of Let's Encrypt's ACME directory (the list of its service addresses).
+# Rehearsal without rate limits, with certificates browsers do not trust (staging):
+#   -e caddy_acme_ca=https://acme-staging-v02.api.letsencrypt.org/directory
+caddy_acme_ca: https://acme-v02.api.letsencrypt.org/directory
+
 # Other names that only redirect to site_domain. Each needs a DNS record pointing at the
 # server before Caddy can get a certificate for it (roadmap 1.3, piece 6).
 caddy_redirect_domains:
