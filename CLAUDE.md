@@ -63,7 +63,8 @@ read it before planning, when a step number comes up, and at the start of /next.
 ## Pending work markers
 
 Pending items are marked `TODO(<roadmap step>)` in code and config; search for `TODO(` to find them.
-Domain: vadymherman.dev (vadymherman.com redirects to it from step 1.3). VPS: 192.99.43.201.
+Domain: vadymherman.dev (vadymherman.com redirects to it from step 1.3). VPS: 159.173.81.183
+(Madrid, ADR 0013). The first VPS expired; 192.99.43.201 belongs to someone else, never connect to it.
 
 ## Definition of done (every step)
 

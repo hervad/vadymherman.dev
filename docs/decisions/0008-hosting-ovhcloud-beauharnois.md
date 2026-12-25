@@ -1,7 +1,9 @@
 # 0008. Hosting: OVHcloud VPS-1 in Beauharnois (Canada), monthly
 
-- Status: accepted (supersedes 0004)
+- Status: superseded by 0013 (the server expired; the replacement is in Madrid)
 - Date: 2026-10-08
+- Update 2026-12-23: the VPS was not renewed and ended around 2026-11-08, so the server addresses
+  below are no longer ours. The saved payment method did not make renewals automatic. See 0013.
 
 ## Context
 ADR 0004 picked Warsaw for an EU-first, mostly Polish audience. Two things changed:

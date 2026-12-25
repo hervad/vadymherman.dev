@@ -43,7 +43,7 @@ review and approve before publishing.
   - Research fixes: home page `<h1>`; Chroma CSS (dark styles keyed to the toggle's class);
     monospace size inside `pre`; `:focus-visible` beyond links; nav wraps; reduced-motion covers
     pseudo-elements. Direction: bearblog/danluu weight, tonsky/brandur personality.
-- [ ] **1.3 Server with Ansible.** Implement roles in order: base → users_ssh → firewall → selinux
+- [x] **1.3 Server with Ansible.** Implement roles in order: base → users_ssh → firewall → selinux
   → caddy. First run everything against a **local AlmaLinux 10 KVM guest** (add
   inventory/local.yml), then the real VPS. Each role: explain → write → `--check --diff` → apply →
   re-run to prove idempotency.
@@ -156,6 +156,25 @@ review and approve before publishing.
     open; then `firewall-cmd --get-default-zone`. (4) Still open: whether `dnf-automatic`
     skips COPR packages; `dig +short DS vadymherman.dev`; a scripted lab reset with a fixed
     address; `verify.yml`.
+  - New server (2026-12-23 to 2026-12-25): the first VPS had expired around 2026-11-08 without
+    renewal, noticed when SSH refused a changed host key. 192.99.43.201 is no longer ours: never
+    connect to it. Replacement: VPS-1 LZ in Madrid, 159.173.81.183 (ADR 0013, with the options
+    compared). Automatic renewal confirmed, next payment 2027-01-25. **(you)** check it on 2027-01-18.
+  - Piece 6 done on the VPS (2026-12-25): host key compared with the OVH console; all updates
+    installed first (10.1 -> 10.3, one minor version newer than the lab) and rebooted. Dry run
+    `ok=20 changed=12 skipped=11`, run 1 as `almalinux` with staging certificates `changed=22`
+    (both identical to the lab rehearsal), run 2 as `kai` `changed=5` (the lab's three, plus the
+    Caddyfile's new certificate service and its reload), run 3 `changed=0`. Verified: `almalinux`,
+    `root` and all password logins refused; default zone is `public`; Caddy confined (`httpd_t`);
+    no SELinux denials; trusted certificates for all four names; 200 over HTTP/2 and HTTP/3 and
+    over IPv4 and IPv6; `www` and both `.com` names redirect.
+  - Found on the VPS: after the switch from staging to the real service, a reload kept the staging
+    certificates; a restart fetched the real ones in 12 seconds (noted in the caddy role's
+    defaults). Starting and at once reloading Caddy on a first run cancels its first certificate
+    requests; it retries by itself. `dhcpv6-client` stays open: the VPS gets its IPv6 address by
+    DHCPv6. `dig +short DS vadymherman.dev` now answers, so DNSSEC is active.
+  - Left over, to do with the lint work in 1.4: update the lab VM to 10.3; check whether
+    `dnf-automatic` skips COPR packages; script the lab reset with a fixed address; `verify.yml`.
 - [ ] **1.4 Deploy pipeline.** Deploy job in GitHub Actions: build → precompress (brotli, gzip) →
   rsync to releases/<sha>/ → atomic symlink switch → smoke test (build SHA meta tag) → keep last 5
   releases. Separate manual "rollback" workflow. Restricted deploy key (rrsync), pinned host key.
@@ -172,6 +191,15 @@ review and approve before publishing.
     local commits; add a ruleset on `main` with required checks, turn on `sha_pinning_required`
     and Dependabot alerts (cost: every change then goes through a pull request). gitleaks as a
     local hook once the deploy key exists.
+  - Decided 2026-11-30: ansible-lint gets a pinned install in that piece of work, not Fedora's
+    unpinned package (`python3-ansible-lint` 26.4.0 exists in the repositories). Until then
+    `make ansible-lint` fails with "command not found" and the editor's Ansible extension warns
+    "Ansible lint is missing in the environment"; neither affects playbook runs. To handle in
+    the same piece: the extension reads `/etc/ansible/ansible.cfg` because it starts from the
+    repository's top folder, not from `infra/ansible/` (how to point it at the project's file
+    is not verified); the spell checker does not know `almalinux` and `passwordless`
+    (`cSpell.words` in `.vscode/settings.json`); the roles have never been linted, so plan time
+    for the first run's findings.
 - [ ] **1.5 Real content. (Claude writes, you review and approve)** Home intro, About, hand-written Projects page
   (3–5 projects: problem → approach → result), first real post. Delete hello-world.
   - Practices review 2026-11-27: turn content-guide rules into checks (allowed tags, description

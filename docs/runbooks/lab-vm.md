@@ -9,7 +9,7 @@ the VPS uses: the official AlmaLinux 10 cloud image, configured on first boot by
 | Image | AlmaLinux-10-GenericCloud-10.2-20260817.0 | OVHcloud's AlmaLinux 10.2 |
 | First boot | cloud-init (`almalinux` user, our key, `ssh_pwauth: true`) | cloud-init (`almalinux`, emailed password) |
 | Resources | 2 vCPU, 2 GB RAM, 20 GB disk | 2 vCores, 4 GB RAM, 40 GB NVMe |
-| Address | `192.168.122.81` (libvirt `default` NAT network, DHCP) | `192.99.43.201` |
+| Address | `192.168.122.81` (libvirt `default` NAT network, DHCP) | `159.173.81.183` (Madrid since 2026-12-25; the other cells describe the first VPS, now gone. The new one runs 10.3) |
 | Inventory | `infra/ansible/inventory/local.yml` | `infra/ansible/inventory/production.yml` |
 
 Starting state verified on 2026-10-10: AlmaLinux 10.2, SELinux Enforcing, `cloud-init status: done`,

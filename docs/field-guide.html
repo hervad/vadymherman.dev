@@ -117,8 +117,8 @@ footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line
 </style>
 
 <div class="strip"><div class="strip-in">
-  <span><b>step</b>1.3 · piece 6 (the real VPS) next</span><span><b>commit</b>c702cd8</span><span><b>lab</b>vh-lab</span><span><b>vps</b>192.99.43.201</span>
-  <span class="ok">● written 2026-10-10 · updated 2026-11-30</span>
+  <span><b>step</b>1.4 (deploy pipeline) next</span><span><b>commit</b>c702cd8</span><span><b>lab</b>vh-lab</span><span><b>vps</b>159.173.81.183</span>
+  <span class="ok">● written 2026-10-10 · updated 2026-12-25</span>
 </div></div>
 
 <main class="wrap">
@@ -142,8 +142,8 @@ footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line
       <tr><td>Hugo</td><td>The kitchen that cooks all dishes at 6 a.m.</td><td>Turns Markdown into finished HTML pages once, so the server only hands out ready files.</td><td><span class="chip built">built</span></td></tr>
       <tr><td>CI (GitHub Actions)</td><td>The inspector at the kitchen door</td><td>On every push, rebuilds the site on a clean machine and runs the checklist. A failed check stops the batch.</td><td><span class="chip built">built</span></td></tr>
       <tr><td>Deploy pipeline</td><td>The delivery van and the "today's shelf" sign</td><td>Copies a checked build to the server and switches to it in one instant step; keeps old builds for rollback.</td><td><span class="chip later">1.4</span></td></tr>
-      <tr><td>VPS (AlmaLinux)</td><td>The restaurant building</td><td>The rented server in Beauharnois that visitors connect to.</td><td><span class="chip built">built</span></td></tr>
-      <tr><td>Caddy</td><td>The front door and the waiter</td><td>Answers visitors over HTTPS and hands them the pre-made pages. Running on the lab since 2026-11-27 with a placeholder page (HTTP/2 and HTTP/3 tested); the real server follows in piece 6.</td><td><span class="chip next">1.3</span></td></tr>
+      <tr><td>VPS (AlmaLinux)</td><td>The restaurant building</td><td>The rented server that visitors connect to. In Madrid since December 2026; the first lease (Beauharnois) ran out.</td><td><span class="chip built">built</span></td></tr>
+      <tr><td>Caddy</td><td>The front door and the waiter</td><td>Answers visitors over HTTPS and hands them the pre-made pages. Live on the real server since 2026-12-25 with a placeholder page, trusted certificates, HTTP/2 and HTTP/3.</td><td><span class="chip built">built</span></td></tr>
       <tr><td>Firewall, SSH keys, SELinux</td><td>Bricked-up windows, staff badges, staff-only rooms</td><td>Only ports 22, 80 and 443 open (443 also over UDP, for HTTP/3; in place on the lab since 2026-11-27); login only with your key; each program may touch only its own files.</td><td><span class="chip next">1.3</span></td></tr>
       <tr><td>Ansible</td><td>The franchise operations manual, carried out by a robot</td><td>Sets up any server exactly as written, and fixes only what differs from the manual.</td><td><span class="chip next">1.3</span></td></tr>
       <tr><td>Lab VM (vh-lab)</td><td>The training kitchen</td><td>A copy of the server on your desktop where every change is tried first.</td><td><span class="chip built">built</span></td></tr>
@@ -191,7 +191,7 @@ footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line
         <text class="s" x="330" y="247" text-anchor="middle">the training kitchen</text>
         <!-- VPS group -->
         <rect class="group" x="690" y="110" width="262" height="196" rx="10"/>
-        <text class="m" x="702" y="128">VPS · BHS</text>
+        <text class="m" x="702" y="128">VPS · MAD</text>
         <rect class="box" x="712" y="140" width="218" height="58" rx="6"/>
         <text class="t" x="821" y="165" text-anchor="middle">Caddy</text>
         <text class="s" x="821" y="183" text-anchor="middle">front door, HTTPS</text>
@@ -215,7 +215,7 @@ footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line
         <text class="a" x="217" y="225" text-anchor="middle">1</text>
         <path class="edge plan" d="M622 183 H662 V261 H706" marker-end="url(#ahp)"/>
         <text class="a" x="640" y="300" text-anchor="middle">deploy · 1.4</text>
-        <path class="edge plan" d="M105 266 V336 H860 V296" marker-end="url(#ahp)"/>
+        <path class="edge" d="M105 266 V336 H860 V296" marker-end="url(#ah)"/>
         <text class="a" x="300" y="328">2 · after the lab passes</text>
         <path class="edge" d="M821 66 V134" marker-end="url(#ah)"/>
         <text class="a" x="829" y="104">HTTPS</text>

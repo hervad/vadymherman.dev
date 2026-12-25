@@ -8,7 +8,7 @@ flowchart LR
     gh --> ci["GitHub Actions<br/>fetch GitHub data → hugo build<br/>→ pagefind → precompress → checks"]
     ci -->|"rsync over SSH<br/>(restricted deploy key)"| vps
 
-    subgraph vps["VPS: AlmaLinux 10, OVHcloud Beauharnois (CA)"]
+    subgraph vps["VPS: AlmaLinux 10, OVHcloud Madrid (ES)"]
         caddy["Caddy<br/>HTTPS, HTTP/3, headers,<br/>precompressed files"] --> current["/srv/site/current →<br/>releases/&lt;sha&gt;/"]
         caddy --> goat["GoatCounter<br/>(localhost only)"]
     end
@@ -45,5 +45,6 @@ flowchart LR
 ## Decisions
 
 See `docs/decisions/`. Current: 0001 Hugo, 0002 Caddy, 0003 AlmaLinux, 0004 OVHcloud Warsaw (superseded),
-0005 no CDN at launch, 0006 pinned tool checksums, 0007 licensing, 0008 OVHcloud Beauharnois, 0009 self-hosted fonts, 0010 languages,
-0011 Caddy lab certificates and updates, 0012 Let's Encrypt only with a CAA record.
+0005 no CDN at launch, 0006 pinned tool checksums, 0007 licensing, 0008 OVHcloud Beauharnois (superseded), 0009 self-hosted fonts, 0010 languages,
+0011 Caddy lab certificates and updates, 0012 Let's Encrypt only with a CAA record,
+0013 OVHcloud Madrid.

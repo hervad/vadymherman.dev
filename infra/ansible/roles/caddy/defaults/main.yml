@@ -27,6 +27,8 @@ caddy_tls_internal: false
 # This is the address of Let's Encrypt's ACME directory (the list of its service addresses).
 # Rehearsal without rate limits, with certificates browsers do not trust (staging):
 #   -e caddy_acme_ca=https://acme-staging-v02.api.letsencrypt.org/directory
+# When switching back to the real service, RESTART Caddy: after a reload it kept serving the
+# staging certificates it held in memory (seen on the VPS, 2026-12-25).
 caddy_acme_ca: https://acme-v02.api.letsencrypt.org/directory
 
 # Other names that only redirect to site_domain. Each needs a DNS record pointing at the

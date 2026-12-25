@@ -64,7 +64,7 @@ Self-hosted (no CDN), split by `unicode-range` so English pages never download P
 
 ## Layout
 
-- **Build strip** (top): `BUILD <sha> · ORIGIN BHS · HUGO <version> · PROTO h3` and a green dot
+- **Build strip** (top): `BUILD <sha> · ORIGIN MAD · HUGO <version> · PROTO h3` and a green dot
   with "checks passed" (CI builds) or "local build". Only facts true at build time (decided
   2026-10-09); a real `PAGE <size>` can return with the compressed-size checks in step 2.7.
 - **Nav:** `VH/dev` mark left (slash in the accent), menu right, theme switch at the end.
