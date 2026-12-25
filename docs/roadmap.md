@@ -204,6 +204,8 @@ review and approve before publishing.
   (3–5 projects: problem → approach → result), first real post. Delete hello-world.
   - Practices review 2026-11-27: turn content-guide rules into checks (allowed tags, description
     length, code blocks without a language) instead of relying on review.
+  - About page approved and published in the repository (2026-12-25); it goes online with 1.4.
+    Left in 1.5: home intro, Projects page, first post, delete hello-world.
 - [ ] **1.6 Security headers + SEO.** CSP (hashes for inline scripts), HSTS, Open Graph/Twitter
   meta, JSON-LD (Person, BlogPosting), sitemap check, robots.txt.
   - Done when: MDN HTTP Observatory A+, SSL Labs A+, Lighthouse 100 on all four categories.
