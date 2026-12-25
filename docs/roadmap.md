@@ -221,8 +221,17 @@ review and approve before publishing.
     forwarding, `..` paths, downloads and injected commands refused; the real site uploaded,
     activated and rolled back; 600 requests during 16 switches all answered 200.
     For piece 4: write `--link-dest=/<old sha>/` (`..` is refused).
-    Next: piece 3 = the real key pair and the same role on the VPS (`deploy_public_key` in
-    `inventory/production.yml`; without it the role installs no key).
+  - Piece 3 done on the VPS (2026-12-25): the deploy key pair exists; its public half is
+    `deploy_public_key` in `inventory/production.yml` (the lab gets no key). Dry run and run 1
+    `changed=4` (same number as on the lab), run 2 `changed=0`. With the real key: a shell, `ls /`,
+    an unknown sha and `activate x; id` were all refused; the placeholder is still live.
+    GitHub: environment `production`, limited to `main`, holds the secret `DEPLOY_SSH_KEY`
+    (read back through the API). Not tested yet: a real upload to the VPS, and whether GitHub's
+    copy of the key is intact (a secret cannot be read back).
+    For piece 4: the job needs `environment: production`; when writing the key to a file, make
+    sure it ends with a newline (`gh secret set` may trim it, not verified). **(you)** after the
+    first deploy from CI works, delete `~/.ssh/vadymherman_deploy` from the desktop.
+    Next: piece 4 = the deploy job.
 - [ ] **1.5 Real content. (Claude writes, you review and approve)** Home intro, About, hand-written Projects page
   (3–5 projects: problem → approach → result), first real post. Delete hello-world.
   - Practices review 2026-11-27: turn content-guide rules into checks (allowed tags, description
