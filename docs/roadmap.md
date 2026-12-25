@@ -232,6 +232,20 @@ review and approve before publishing.
     sure it ends with a newline (`gh secret set` may trim it, not verified). **(you)** after the
     first deploy from CI works, delete `~/.ssh/vadymherman_deploy` from the desktop.
     Next: piece 4 = the deploy job.
+  - Piece 4 done (2026-12-25): the site is live, deployed by CI. `build` packs text files as `.br` and
+    `.gz` (`scripts/precompress.sh`), `deploy` (main only) runs `scripts/deploy.sh` and
+    `scripts/smoke-test.sh`; the host key is pinned in `scripts/deploy_known_hosts`. Lab first: 45
+    files, 280 KB; repeated deploy sent 0 files; an unknown host and a wrong host key were both
+    stopped before any upload. First run on `main`: 50 seconds from start to finish, all smoke checks
+    ok; GitHub's copy of the key works. Checked from outside: HTTP/2 and HTTP/3, test post and
+    styleguide answer 404, labels `httpd_sys_content_t`.
+    Decided: a failed smoke test turns the run red and does not switch back by itself; hello-world
+    is a draft, the unfinished home intro and "Project list coming soon" are public until 1.5.
+    Left out: `--link-dest` (every page contains the sha, so only about 120 KB of fonts would be
+    reused; look again at 2.3 when there are images).
+    Found: the 404 page is sent uncompressed (13.7 KB instead of 4.1), because `handle_errors` in
+    the Caddyfile has its own `file_server` without `precompressed`; fix with the next Ansible run.
+    **(you)** delete `~/.ssh/vadymherman_deploy` from the desktop. Next: piece 5 = rollback.
 - [ ] **1.5 Real content. (Claude writes, you review and approve)** Home intro, About, hand-written Projects page
   (3–5 projects: problem → approach → result), first real post. Delete hello-world.
   - Practices review 2026-11-27: turn content-guide rules into checks (allowed tags, description
