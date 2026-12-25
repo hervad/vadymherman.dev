@@ -6,3 +6,8 @@ all:
     web1:
       ansible_host: 159.173.81.183
       ansible_user: kai                 # created by the users_ssh role; a fresh server's first run needs -e ansible_user=almalinux
+      # Public half of the key GitHub Actions deploys with (step 1.4, ADR 0014). Safe to publish: it is
+      # the lock, not the key. The deploy role ties it to the gatekeeper script. If the private half
+      # leaks: make a new pair, replace this line, run the playbook (it removes every other key).
+      #   SHA256:EMRTihF1C24PuN+g4YIUG+Pr0lt27BIaaHjVPcIsBxQ
+      deploy_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC1/4P/f2t8oCnZqAej+1Co7h85JcLKo7QjVTqZVh3mb github-actions-deploy"
