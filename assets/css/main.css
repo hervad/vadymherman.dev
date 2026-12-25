@@ -131,15 +131,23 @@ blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 2px solid var(--
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 /* ---------- Home ---------- */
-.hero { display: grid; gap: 0.9rem; padding-block: 0.5rem 2.25rem; border-bottom: 1px solid var(--line); }
-.hero-title { margin: 0; font-size: clamp(2.6rem, 13vw, 5.4rem); line-height: 0.95; }
-.hero-title span { display: block; }
-.lede { color: var(--muted); max-width: 44ch; }
-.lede p { margin: 0; }
+.featured { padding-bottom: 1.25rem; }
+.featured img, .theme-card img { display: block; border-radius: 8px; }
+.featured h2 { margin: 1.1rem 0 0.3rem; font-size: clamp(1.5rem, 5vw, 2rem); letter-spacing: -0.035em; }
+.featured h2 a { text-decoration: none; }
+.featured p, .theme-card p { margin: 0; color: var(--muted); }
+.featured .actions, .theme-card .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; margin-top: 0.9rem; color: var(--ink); }
+.button { padding: 0.4rem 0.95rem; border-radius: 6px; background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none; }
+.button:hover { color: var(--bg); text-decoration: underline; }
+.theme-card { margin-bottom: 3rem; }
+.theme-card h2 { margin: 1rem 0 0.25rem; }
+.theme-card .meta { margin-top: 0.75rem; max-width: none; }
+.nowrap { white-space: nowrap; }
+.lede { margin: 0; color: var(--muted); }
 
 .block { padding-top: 1.75rem; }
 .section-h { display: flex; justify-content: space-between; margin: 0 0 0.6rem; color: var(--muted); }
-.section-h span:last-child { font-variant-numeric: tabular-nums; }
+.section-h > span:last-child { font-variant-numeric: tabular-nums; }
 
 /* ---------- List rows (projects, posts) ---------- */
 .rows { list-style: none; margin: 0; padding: 0; max-width: none; }

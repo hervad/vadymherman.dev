@@ -1,0 +1,9 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+<ul class="rows">
+  {{- range .Pages.ByWeight }}
+  {{ partial "project-item.html" . }}
+  {{- end }}
+</ul>
+{{ end }}
