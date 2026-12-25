@@ -35,7 +35,8 @@
 - name: "caddy | Create the site folders, labelled as web content from the start"
   # A new folder inherits its parent's label (/srv is var_t), and the selinux role runs
   # before this one, so the label is set here, at creation (setype).
-  # releases/ belongs to the deploy user: CI uploads each build there from step 1.4.
+  # releases/ belongs to the deploy user, because CI uploads each build there. So does site_root:
+  # switching the "current" link means writing to the folder that contains it (step 1.4).
   ansible.builtin.file:
     path: "{{ item.path }}"
     state: directory
@@ -44,7 +45,7 @@
     mode: "0755"
     setype: "{{ caddy_site_setype }}"
   loop:
-    - { path: "{{ site_root }}", owner: root }
+    - { path: "{{ site_root }}", owner: "{{ deploy_user }}" }
     - { path: "{{ site_root }}/releases", owner: "{{ deploy_user }}" }
     - { path: "{{ site_root }}/releases/placeholder", owner: root }
     - { path: "{{ site_root }}/releases/placeholder/en", owner: root }

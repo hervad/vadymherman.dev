@@ -173,7 +173,7 @@ review and approve before publishing.
     defaults). Starting and at once reloading Caddy on a first run cancels its first certificate
     requests; it retries by itself. `dhcpv6-client` stays open: the VPS gets its IPv6 address by
     DHCPv6. `dig +short DS vadymherman.dev` now answers, so DNSSEC is active.
-  - Left over, to do with the lint work in 1.4: update the lab VM to 10.3; check whether
+  - Left over, to do with the lint work in 1.4: update the lab VM to 10.3 (done 2026-12-25); check whether
     `dnf-automatic` skips COPR packages; script the lab reset with a fixed address; `verify.yml`.
 - [ ] **1.4 Deploy pipeline.** Deploy job in GitHub Actions: build → precompress (brotli, gzip) →
   rsync to releases/<sha>/ → atomic symlink switch → smoke test (build SHA meta tag) → keep last 5
@@ -206,12 +206,23 @@ review and approve before publishing.
     the lab, (3) the same on the VPS, (4) deploy job, (5) rollback.
   - Piece 1 written 2026-12-25: `make lint-tools` + `make lint` (shellcheck 0.12.0, zizmor 1.33.1,
     ansible-lint 26.11.1 with the `production` profile from a hash-locked requirements file, vault
-    guard) and a parallel `lint` job in CI, which has not run yet (needs a push). First findings:
+    guard) and a parallel `lint` job in CI (first run green: lint 25 s, build 7 s). First findings:
     a `grep -q` race in install-tools.sh and a missing Dependabot cooldown, both fixed; the roles
     had only `name[casing]`, switched off on purpose. Tested in a copy without `.vault_pass`:
     clean passes; one planted mistake per check and a wrong hash are all caught.
-    Next: **(you)** ruleset on `main` with required checks, `sha_pinning_required`, Dependabot
-    alerts; then piece 2. Still open from above: editor settings (Ansible extension, spell checker).
+    GitHub settings done and read back through the API the same day: ruleset `protect-main` (pull
+    request with 0 approvals, `lint` + `build` required, no force push or deletion, no bypass),
+    `sha_pinning_required`, Dependabot alerts. From now on every change goes through a pull
+    request. Still open from above: editor settings (Ansible extension, spell checker).
+  - Piece 2 done on the lab (2026-12-25): new `deploy` role and `site-deploy.sh`, the gatekeeper
+    that the deploy key is tied to (ADR 0014); `/srv/site` now belongs to `deploy`. Lab updated to
+    10.3 first. Dry run and run 1 `changed=4`, run 2 `changed=0`, and `changed=0` again after a
+    deploy, with the live release untouched. Over SSH with a throwaway key: shell, sftp,
+    forwarding, `..` paths, downloads and injected commands refused; the real site uploaded,
+    activated and rolled back; 600 requests during 16 switches all answered 200.
+    For piece 4: write `--link-dest=/<old sha>/` (`..` is refused).
+    Next: piece 3 = the real key pair and the same role on the VPS (`deploy_public_key` in
+    `inventory/production.yml`; without it the role installs no key).
 - [ ] **1.5 Real content. (Claude writes, you review and approve)** Home intro, About, hand-written Projects page
   (3–5 projects: problem → approach → result), first real post. Delete hello-world.
   - Practices review 2026-11-27: turn content-guide rules into checks (allowed tags, description

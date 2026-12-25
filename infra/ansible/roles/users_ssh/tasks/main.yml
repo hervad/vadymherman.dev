@@ -27,7 +27,7 @@
   when: not (ansible_check_mode and users_ssh_admin_result is changed)
 
 - name: "users_ssh | Create the deploy user"
-  # No sudo, no password, no key yet: nobody can log in as deploy until step 1.4 adds CI's key.
+  # No sudo, no password, no key: nobody can log in as deploy until the deploy role adds CI's key.
   ansible.builtin.user:
     name: "{{ users_ssh_deploy }}"
     comment: "CI deploys (step 1.4)"

@@ -1,0 +1,5 @@
+# Default variables for the deploy role (lowest precedence; override in inventory).
+
+# Public half of the key CI deploys with. Empty = no key is installed and nobody can log in as
+# the deploy user. Lab: pass a throwaway key with -e. TODO(1.4): the real one, in production.yml.
+deploy_public_key: ""
