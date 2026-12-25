@@ -1,0 +1,33 @@
+# Role: deploy (roadmap step 1.4, piece 2)
+# The server's end of a deploy: CI's key opens exactly two actions, upload and activate.
+# Runs after the caddy role, which creates site_root and releases/ and gives them to deploy_user.
+# Order matters: the gatekeeper script is in place before the key that needs it.
+
+- name: "deploy | Install rsync and rrsync"
+  # rsync receives the files; rrsync ("restricted rsync", its own package) locks it into one folder.
+  ansible.builtin.dnf:
+    name:
+      - rsync
+      - rsync-rrsync
+    state: present
+
+- name: "deploy | Install the gatekeeper script"
+  # Owned by root and not writable by deploy: whoever holds the key must not be able to edit
+  # the script that limits the key.
+  ansible.builtin.copy:
+    src: site-deploy.sh
+    dest: /usr/local/bin/site-deploy
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: "deploy | Allow CI's key, for the gatekeeper only"
+  # command=  sshd runs this instead of whatever the client asks for.
+  # restrict  switches off everything else a key may do: terminal, port and agent forwarding.
+  # exclusive any other key in the file is removed, so this line is the whole truth.
+  ansible.posix.authorized_key:
+    user: "{{ deploy_user }}"
+    key: "{{ deploy_public_key }}"
+    key_options: 'restrict,command="/usr/local/bin/site-deploy {{ site_root }}"'
+    exclusive: true
+  when: deploy_public_key | length > 0

@@ -334,6 +334,7 @@ footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line
     </div>
     <figcaption>The folder names are real commits from your repo. Visitors never see a half-copied site, because the new folder is complete before the sign moves. The last five builds stay, so a rollback takes one second.</figcaption>
   </figure>
+  <p><b>Who is allowed to do this?</b> CI's key doesn't open the back door, only a hatch with a doorman: the script <code>site-deploy</code>. The delivery driver can say two sentences, "I have a crate" (<code>rsync</code>, into <code>releases/</code> only) and "serve crate e41317f" (<code>activate</code>). Everything else is refused, so a stolen key can change the pages but cannot walk around the kitchen (ADR 0014). Built and tested on the lab on 2026-12-25; the VPS follows.</p>
 </section>
 
 <section>

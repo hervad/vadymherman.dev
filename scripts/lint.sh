@@ -39,7 +39,7 @@ ansible_lint() (
 )
 
 check "vault files are encrypted" vault_guard
-check "shellcheck (shell scripts)" .bin/shellcheck scripts/*.sh
+check "shellcheck (shell scripts)" .bin/shellcheck scripts/*.sh infra/ansible/roles/*/files/*.sh
 # --offline: same answer every time, no token needed; skips the few checks that ask GitHub.
 check "zizmor (GitHub workflows)" .bin/zizmor --quiet --offline .github
 check "ansible-lint (server roles)" ansible_lint

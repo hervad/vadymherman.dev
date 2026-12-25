@@ -47,4 +47,4 @@ flowchart LR
 See `docs/decisions/`. Current: 0001 Hugo, 0002 Caddy, 0003 AlmaLinux, 0004 OVHcloud Warsaw (superseded),
 0005 no CDN at launch, 0006 pinned tool checksums, 0007 licensing, 0008 OVHcloud Beauharnois (superseded), 0009 self-hosted fonts, 0010 languages,
 0011 Caddy lab certificates and updates, 0012 Let's Encrypt only with a CAA record,
-0013 OVHcloud Madrid.
+0013 OVHcloud Madrid, 0014 one deploy key with a gatekeeper script.

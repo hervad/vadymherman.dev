@@ -12,3 +12,4 @@
     - firewall    # 1.3c firewalld: ssh, http, https (+ UDP 443 for HTTP/3)
     - selinux     # 1.3d enforcing + file labels for the site root
     - caddy       # 1.3e web server, TLS, headers, precompressed files
+    - deploy      # 1.4  CI's key: upload a release, switch the live link, nothing else

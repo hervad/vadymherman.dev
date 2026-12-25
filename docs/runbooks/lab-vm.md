@@ -9,7 +9,7 @@ the VPS uses: the official AlmaLinux 10 cloud image, configured on first boot by
 | Image | AlmaLinux-10-GenericCloud-10.2-20260817.0 | OVHcloud's AlmaLinux 10.2 |
 | First boot | cloud-init (`almalinux` user, our key, `ssh_pwauth: true`) | cloud-init (`almalinux`, emailed password) |
 | Resources | 2 vCPU, 2 GB RAM, 20 GB disk | 2 vCores, 4 GB RAM, 40 GB NVMe |
-| Address | `192.168.122.81` (libvirt `default` NAT network, DHCP) | `159.173.81.183` (Madrid since 2026-12-25; the other cells describe the first VPS, now gone. The new one runs 10.3) |
+| Address | `192.168.122.81` (libvirt `default` NAT network, DHCP) | `159.173.81.183` (Madrid since 2026-12-25; the other cells describe the first VPS, now gone. The new one runs 10.3, and so does the lab since the same day) |
 | Inventory | `infra/ansible/inventory/local.yml` | `infra/ansible/inventory/production.yml` |
 
 Starting state verified on 2026-10-10: AlmaLinux 10.2, SELinux Enforcing, `cloud-init status: done`,
@@ -59,6 +59,22 @@ ansible vh-lab -b -m ansible.builtin.command -a "journalctl -u caddy -n 20 --no-
 
 After a lab reset Caddy makes a new private authority: fetch the root certificate again.
 Upgrade Caddy on purpose (lab first): `ansible-playbook playbooks/site.yml -e caddy_upgrade=true`.
+
+## Test a deploy on the lab
+
+The `deploy` role installs a key only when it is given one. The lab gets a throwaway key; the real
+one never touches it. Run `make check` first, so `public/` exists.
+
+```bash
+D=$(mktemp -d); ssh-keygen -q -t ed25519 -N '' -C 'lab deploy key, throwaway' -f "$D/key"
+(cd infra/ansible && ansible-playbook playbooks/site.yml -e "{\"deploy_public_key\": \"$(cat "$D/key.pub")\"}")
+SHA=$(git rev-parse HEAD); SSH="ssh -i $D/key -o IdentitiesOnly=yes"
+rsync -rlc --delete -e "$SSH" public/ "deploy@192.168.122.81:$SHA/"    # upload; nothing visible yet
+$SSH deploy@192.168.122.81 "activate $SHA"                             # expect: live: <sha>
+$SSH deploy@192.168.122.81 "id"                                        # expect: refused
+```
+
+What the gatekeeper did, on the server: `journalctl -t site-deploy`.
 
 ## How it was built (and how to rebuild it)
 
