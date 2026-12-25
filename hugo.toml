@@ -48,7 +48,7 @@ enableGitInfo = true    # .Lastmod comes from the last commit touching each file
     lineNos = false
 
 [params]
-  description = "Systems engineer working on Linux, KVM and platform reliability. Notes from the job and the projects around it."
+  description = "Personal site of Vadym Herman, a software engineer in Kraków: projects, notes and posts on many subjects."
   author = "Vadym Herman"
   github = "https://github.com/hervad"
   repo = "https://github.com/hervad/vadymherman.dev"
