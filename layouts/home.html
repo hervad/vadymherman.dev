@@ -3,7 +3,8 @@
   {{- with .Params.eyebrow }}<p class="label">{{ . }}</p>{{ end }}
   {{- /* The name as a two-line headline: one line per word. */}}
   <h1 class="hero-title">{{ range split site.Params.author " " }}<span>{{ . }}</span> {{ end }}</h1>
-  <div class="lede">{{ .Content }}</div>
+  {{- /* Optional intro: the text of content/<lang>/_index.md. Empty on purpose, About has it. */}}
+  {{- with .Content }}<div class="lede">{{ . }}</div>{{ end }}
 </section>
 
 {{- /* Projects: shown once the section has entries (step 1.5 / 2.2). */}}

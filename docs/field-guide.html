@@ -117,7 +117,7 @@ footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line
 </style>
 
 <div class="strip"><div class="strip-in">
-  <span><b>step</b>1.4 (deploy pipeline) next</span><span><b>commit</b>c702cd8</span><span><b>lab</b>vh-lab</span><span><b>vps</b>159.173.81.183</span>
+  <span><b>step</b>1.4 (rollback) next</span><span><b>commit</b>e2243e7</span><span><b>lab</b>vh-lab</span><span><b>vps</b>159.173.81.183</span>
   <span class="ok">● written 2026-10-10 · updated 2026-12-25</span>
 </div></div>
 
@@ -141,9 +141,9 @@ footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line
       <tr><td>Git repository</td><td>The recipe book</td><td>Every file of the site and the server setup, with the full history of every change.</td><td><span class="chip built">built</span></td></tr>
       <tr><td>Hugo</td><td>The kitchen that cooks all dishes at 6 a.m.</td><td>Turns Markdown into finished HTML pages once, so the server only hands out ready files.</td><td><span class="chip built">built</span></td></tr>
       <tr><td>CI (GitHub Actions)</td><td>The inspector at the kitchen door</td><td>On every push, rebuilds the site on a clean machine and runs the checklist. A failed check stops the batch.</td><td><span class="chip built">built</span></td></tr>
-      <tr><td>Deploy pipeline</td><td>The delivery van and the "today's shelf" sign</td><td>Copies a checked build to the server and switches to it in one instant step; keeps old builds for rollback.</td><td><span class="chip later">1.4</span></td></tr>
+      <tr><td>Deploy pipeline</td><td>The delivery van and the "today's shelf" sign</td><td>Copies a checked build to the server and switches to it in one instant step; keeps old builds for rollback (the rollback button comes next). First deploy on 2026-12-25.</td><td><span class="chip built">built</span></td></tr>
       <tr><td>VPS (AlmaLinux)</td><td>The restaurant building</td><td>The rented server that visitors connect to. In Madrid since December 2026; the first lease (Beauharnois) ran out.</td><td><span class="chip built">built</span></td></tr>
-      <tr><td>Caddy</td><td>The front door and the waiter</td><td>Answers visitors over HTTPS and hands them the pre-made pages. Live on the real server since 2026-12-25 with a placeholder page, trusted certificates, HTTP/2 and HTTP/3.</td><td><span class="chip built">built</span></td></tr>
+      <tr><td>Caddy</td><td>The front door and the waiter</td><td>Answers visitors over HTTPS and hands them the pre-made pages. Live on the real server since 2026-12-25, with trusted certificates, HTTP/2 and HTTP/3.</td><td><span class="chip built">built</span></td></tr>
       <tr><td>Firewall, SSH keys, SELinux</td><td>Bricked-up windows, staff badges, staff-only rooms</td><td>Only ports 22, 80 and 443 open (443 also over UDP, for HTTP/3; in place on the lab since 2026-11-27); login only with your key; each program may touch only its own files.</td><td><span class="chip next">1.3</span></td></tr>
       <tr><td>Ansible</td><td>The franchise operations manual, carried out by a robot</td><td>Sets up any server exactly as written, and fixes only what differs from the manual.</td><td><span class="chip next">1.3</span></td></tr>
       <tr><td>Lab VM (vh-lab)</td><td>The training kitchen</td><td>A copy of the server on your desktop where every change is tried first.</td><td><span class="chip built">built</span></td></tr>
@@ -161,7 +161,7 @@ footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line
   </div>
   <figure>
     <div class="fig">
-      <svg viewBox="0 0 960 420" role="img" aria-label="Map of the project: you push from your desktop to GitHub, CI checks every push and will deploy to the VPS in step 1.4. Ansible is tested on the lab VM on your desktop first, then applied to the VPS. Visitors reach Caddy on the VPS; a monitor will probe it from step 3.1.">
+      <svg viewBox="0 0 960 420" role="img" aria-label="Map of the project: you push from your desktop to GitHub, CI checks every push and deploys main to the VPS. Ansible is tested on the lab VM on your desktop first, then applied to the VPS. Visitors reach Caddy on the VPS; a monitor will probe it from step 3.1.">
         <defs>
           <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 L10 5 L0 10 z"/></marker>
           <marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head plan" d="M0 0 L10 5 L0 10 z"/></marker>
@@ -213,8 +213,8 @@ footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line
         <text class="a" x="555" y="138">every push</text>
         <path class="edge" d="M190 233 H244" marker-end="url(#ah)"/>
         <text class="a" x="217" y="225" text-anchor="middle">1</text>
-        <path class="edge plan" d="M622 183 H662 V261 H706" marker-end="url(#ahp)"/>
-        <text class="a" x="640" y="300" text-anchor="middle">deploy · 1.4</text>
+        <path class="edge" d="M622 183 H662 V261 H706" marker-end="url(#ah)"/>
+        <text class="a" x="640" y="300" text-anchor="middle">deploy</text>
         <path class="edge" d="M105 266 V336 H860 V296" marker-end="url(#ah)"/>
         <text class="a" x="300" y="328">2 · after the lab passes</text>
         <path class="edge" d="M821 66 V134" marker-end="url(#ah)"/>
@@ -239,7 +239,7 @@ footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line
   <table>
     <thead><tr><th>Journey</th><th>What travels</th><th>Route</th><th>When</th><th>Restaurant</th></tr></thead>
     <tbody>
-      <tr><td>1 · Page</td><td>Your Markdown, turned into HTML</td><td class="mono">desktop → GitHub → CI → deploy (1.4) → VPS releases/&lt;sha&gt;/</td><td>Every push</td><td>Dishes are cooked in advance, inspected, then delivered to today's shelf</td></tr>
+      <tr><td>1 · Page</td><td>Your Markdown, turned into HTML</td><td class="mono">desktop → GitHub → CI → deploy → VPS releases/&lt;sha&gt;/</td><td>Every push</td><td>Dishes are cooked in advance, inspected, then delivered to today's shelf</td></tr>
       <tr><td>2 · Server</td><td>The server's setup</td><td class="mono">Ansible roles → lab VM → VPS</td><td>Rarely: the first setup, then changes to it</td><td>The robot fits out the building: locks, staff badges, front door</td></tr>
       <tr><td>3 · Visitor</td><td>A request for a page</td><td class="mono">browser → DNS (name → address) → Caddy → file in current/</td><td>Every page view</td><td>A guest finds the address; the waiter hands over a ready dish</td></tr>
     </tbody>
@@ -250,7 +250,7 @@ footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line
     <li><b>A firewall rule or a Caddy setting is journey 2.</b> A push does not apply it, and it needs no push to reach the server.</li>
     <li><b>Hugo is not on the server.</b> The kitchen stands outside the restaurant building: pages are built on the desktop and in CI and arrive finished.</li>
     <li><b>GitHub is the hub of journey 1, not your desktop.</b> An article written on any computer travels the same way. Comments (step 2.5) will go from the visitor's browser to GitHub Discussions and touch neither the build nor the VPS.</li>
-    <li><b>Publishing takes seconds, not milliseconds.</b> CI's build and checks took 13 to 19 seconds on 2026-11-27; the target with deploy is under two minutes. A site that builds each page on request publishes at once, but runs code and a database for every visit. This one pays once per article.</li>
+    <li><b>Publishing takes seconds, not milliseconds.</b> CI's build and checks took 13 to 19 seconds on 2026-11-27; the first full run with deploy took 50 seconds on 2026-12-25. A site that builds each page on request publishes at once, but runs code and a database for every visit. This one pays once per article.</li>
   </ul>
 </section>
 
@@ -302,7 +302,7 @@ footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line
       <tr><td>Page sizes</td><td>Pages growing too heavy</td><td>Printed only; does not fail yet</td><td><span class="chip later">2.7 enforces</span></td></tr>
       <tr><td>HTML validation, link checker</td><td>Broken markup, dead links</td><td>Planned</td><td><span class="chip later">2.7</span></td></tr>
       <tr><td>Lighthouse budgets</td><td>Slowness, accessibility regressions (your manual 100s, automated)</td><td>Planned</td><td><span class="chip later">2.7</span></td></tr>
-      <tr><td>Smoke test after deploy</td><td>A deploy that didn't really go live</td><td>Planned: <code>curl</code> the live site, compare the <code>build</code> meta tag with the commit</td><td><span class="chip later">1.4</span></td></tr>
+      <tr><td>Smoke test after deploy</td><td>A deploy that didn't really go live</td><td><code>scripts/smoke-test.sh</code>: the live page names this commit, arrives as brotli, and a missing page answers 404</td><td><span class="chip built">built</span></td></tr>
     </tbody>
   </table>
   </div>

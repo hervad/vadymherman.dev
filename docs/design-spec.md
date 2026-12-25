@@ -68,8 +68,8 @@ Self-hosted (no CDN), split by `unicode-range` so English pages never download P
   with "checks passed" (CI builds) or "local build". Only facts true at build time (decided
   2026-10-09); a real `PAGE <size>` can return with the compressed-size checks in step 2.7.
 - **Nav:** `VH/dev` mark left (slash in the accent), menu right, theme switch at the end.
-- **Home:** eyebrow `LINUX · KVM · PLATFORM RELIABILITY`, two-line name headline, one-sentence
-  intro, then Projects (title, one-line description, status) and Writing (date column + title).
+- **Home:** two-line name headline (no eyebrow or intro since 2026-12-25: the site covers many
+  subjects and About introduces Vadym), then Projects (title, one-line description, status) and Writing (date column + title).
 - **Post:** eyebrow link back to Writing, headline, mono meta line (date · updated · tested on;
   each item only when it applies, tags in the post footer),
   prose, code blocks with a title bar (file name left, line range or language right).
