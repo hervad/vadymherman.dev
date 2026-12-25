@@ -2,13 +2,23 @@
 # so the "how do I build this?" answer never drifts.
 HUGO := ./.bin/hugo
 
-.PHONY: help tools tool-hashes fonts serve build check clean i18n-check ansible-deps ansible-lint ansible-check
+.PHONY: help tools lint-tools lint lint-lock tool-hashes fonts serve build check clean i18n-check ansible-deps ansible-check
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2}'
 
 tools: ## Install pinned Hugo into ./.bin
 	./scripts/install-tools.sh
+
+lint-tools: ## Install the pinned lint tools into ./.bin (once, and after a version change)
+	./scripts/install-tools.sh --with-lint
+
+lint: ## Proofread scripts, workflows and Ansible roles; check that vault files are encrypted
+	./scripts/lint.sh
+
+lint-lock: ## Rebuild the ansible-lint lock file after editing scripts/lint/requirements.in (needs uv)
+	uv pip compile --quiet --universal --python-version 3.12 --generate-hashes \
+	  --custom-compile-command "make lint-lock" scripts/lint/requirements.in -o scripts/lint/requirements.txt
 
 tool-hashes: ## Print SHA-256 lines for versions.env from the official release checksums
 	./scripts/tool-hashes.sh
@@ -37,9 +47,6 @@ clean: ## Remove build output
 
 ansible-deps: ## Install the pinned Ansible collections into infra/ansible/collections
 	cd infra/ansible && ansible-galaxy collection install -r requirements.yml -p collections
-
-ansible-lint: ## Lint the Ansible code
-	cd infra/ansible && ansible-lint
 
 ansible-check: ## Dry-run the playbook against the server (shows the diff, changes nothing)
 	cd infra/ansible && ansible-playbook -i inventory/production.yml playbooks/site.yml --check --diff

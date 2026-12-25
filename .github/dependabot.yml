@@ -7,5 +7,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7   # skip releases younger than a week: a hijacked one is usually found by then
     commit-message:
       prefix: ci

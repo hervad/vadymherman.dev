@@ -1,0 +1,5 @@
+# What we want for `make lint`. The full list with hashes (requirements.txt) is generated from
+# this file with `make lint-lock`; edit here, never there.
+ansible-lint==26.11.1
+# Same version as Fedora's ansible-core on the desktop, so lint judges what really runs.
+ansible-core==2.20.12

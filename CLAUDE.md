@@ -33,6 +33,8 @@ read it before planning, when a step number comes up, and at the start of /next.
 - `make tools`: install the pinned Hugo into ./.bin (versions in versions.env)
 - `make serve`: local preview with drafts at http://localhost:1313
 - `make check`: strict build (warnings fail) + i18n key check + page sizes. Run before saying "done".
+- `make lint`: proofread scripts, workflows and roles, and check that vault files are encrypted
+  (tools: `make lint-tools`). Run before saying "done" when any of those changed.
 - `make ansible-check`: dry run of the server playbook (asks permission; touches a real server)
 - Skills (.claude/skills/): /next, /explain, /review, /checkpoint, /new-post, /decision
 

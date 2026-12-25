@@ -200,6 +200,18 @@ review and approve before publishing.
     is not verified); the spell checker does not know `almalinux` and `passwordless`
     (`cSpell.words` in `.vscode/settings.json`); the roles have never been linted, so plan time
     for the first run's findings.
+  - Decided 2026-12-25: lint before deploy; one deploy key with a forced-command script that allows
+    exactly two actions, upload and activate (ADR when it is built); a push to `main` deploys
+    automatically once the checks pass, no approval click. Pieces: (1) lint, (2) server side on
+    the lab, (3) the same on the VPS, (4) deploy job, (5) rollback.
+  - Piece 1 written 2026-12-25: `make lint-tools` + `make lint` (shellcheck 0.12.0, zizmor 1.33.1,
+    ansible-lint 26.11.1 with the `production` profile from a hash-locked requirements file, vault
+    guard) and a parallel `lint` job in CI, which has not run yet (needs a push). First findings:
+    a `grep -q` race in install-tools.sh and a missing Dependabot cooldown, both fixed; the roles
+    had only `name[casing]`, switched off on purpose. Tested in a copy without `.vault_pass`:
+    clean passes; one planted mistake per check and a wrong hash are all caught.
+    Next: **(you)** ruleset on `main` with required checks, `sha_pinning_required`, Dependabot
+    alerts; then piece 2. Still open from above: editor settings (Ansible extension, spell checker).
 - [ ] **1.5 Real content. (Claude writes, you review and approve)** Home intro, About, hand-written Projects page
   (3–5 projects: problem → approach → result), first real post. Delete hello-world.
   - Practices review 2026-11-27: turn content-guide rules into checks (allowed tags, description

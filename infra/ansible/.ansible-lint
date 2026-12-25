@@ -1,0 +1,9 @@
+---
+# Settings for ansible-lint (run it with `make lint`).
+profile: production   # the strictest rule set
+offline: true         # never install collections by itself; install-tools.sh does that
+exclude_paths:
+  - collections/      # downloaded code, not ours (linting it took 54 s instead of 2)
+  - inventory/group_vars/all/secrets.vault.yml   # encrypted; scripts/lint.sh checks that it is
+skip_list:
+  - name[casing]      # our task names start with the role's name ("caddy | ..."), in lower case

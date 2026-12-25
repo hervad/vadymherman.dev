@@ -18,6 +18,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Runs next to the build, not before it, so it adds no waiting time.
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned lint tools
+        run: make lint-tools
+      - name: Lint scripts, workflows and Ansible roles
+        run: make lint
+
   build:
     runs-on: ubuntu-24.04   # pinned: ubuntu-latest moves to a new release without warning
     timeout-minutes: 10     # the build takes seconds; a hung job shouldn't run for 6 hours

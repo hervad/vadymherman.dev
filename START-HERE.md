@@ -16,7 +16,7 @@ sudo dnf install -y git make python3 curl tar
 
 In VS Code, accept the "recommended extensions" prompt (or open the Extensions view and type
 `@recommended`). At minimum install **Claude Code**. Ansible tools come later (step 1.3):
-`sudo dnf install -y ansible-core ansible-lint`.
+`sudo dnf install -y ansible-core` (lint tools: `make lint-tools`).
 
 ## 3. Check it builds (optional, Claude does this too)
 

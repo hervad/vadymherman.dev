@@ -28,3 +28,11 @@ SSH host keys or Go's `go.sum`. Doesn't protect against a release that was alrea
 we pinned it; only signature or provenance verification would. Open question, not yet checked:
 whether Hugo or Pagefind publish signatures or GitHub artifact attestations we could verify
 (revisit in step 3.5). Tested: correct hash installs, wrong hash exits 1 and unpacks nothing.
+
+## Extended 2026-12-25 (step 1.4)
+Same rule for the lint tools. shellcheck and zizmor: hashes in versions.env, taken from the digest
+GitHub computes for each release file, because these projects publish no checksum file.
+ansible-lint is a Python program with about 30 dependencies, so its pins live in a generated lock
+file (`scripts/lint/requirements.txt`, `make lint-lock`) and pip runs with `--require-hashes`.
+Rejected: Fedora's packages (CI runs Ubuntu, so versions would differ) and the tools' ready-made
+GitHub Actions (they would not run on the desktop).
