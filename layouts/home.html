@@ -1,41 +1,45 @@
 {{ define "main" }}
-<section class="hero">
-  {{- with .Params.eyebrow }}<p class="label">{{ . }}</p>{{ end }}
-  {{- /* The name as a two-line headline: one line per word. */}}
-  <h1 class="hero-title">{{ range split site.Params.author " " }}<span>{{ . }}</span> {{ end }}</h1>
-  {{- /* Optional intro: the text of content/<lang>/_index.md. Empty on purpose, About has it. */}}
-  {{- with .Content }}<div class="lede">{{ . }}</div>{{ end }}
-</section>
+{{- /* The name is in the title bar and the footer; here only screen readers and search engines get it. */}}
+<h1 class="vh">{{ site.Title }}</h1>
+{{- $projects := site.GetPage "/projects" }}
+{{- $all := slice }}{{ with $projects }}{{ $all = .Pages.ByWeight }}{{ end }}
 
-{{- /* Projects: shown once the section has entries (step 1.5 / 2.2). */}}
-{{- with site.GetPage "/projects" }}
-{{- $projects := . }}
-{{- with .Pages }}
+{{- /* Featured: the project with "featured: true" and a featured.png in its folder. */}}
+{{- $featured := false }}
+{{- range first 1 (where $all "Params.featured" true) }}
+{{- $featured = . }}
+<section class="featured" aria-labelledby="featured-h">
+  {{- with .Resources.Get "featured.png" }}{{ partial "picture.html" (dict "img" . "alt" $featured.Params.featuredAlt "eager" true) }}{{ end }}
+  <h2 id="featured-h"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+  <p>{{ .Description }}</p>
+  <p class="actions"><a class="button" href="{{ .RelPermalink }}">{{ i18n "seeAndDownload" }}</a> <a href="{{ .RelPermalink }}#sharp">{{ i18n "howItWorks" }}</a></p>
+</section>
+{{- end }}
+
+{{- $rest := where $all "Params.featured" "ne" true }}
+{{- with $rest }}
 <section class="block" aria-labelledby="projects-h">
-  <h2 class="label section-h" id="projects-h"><span>{{ $projects.Title }}</span><span>{{ len . }}</span></h2>
+  <h2 class="label section-h" id="projects-h"><span>{{ i18n "thingsIMade" }}</span><a href="{{ $projects.RelPermalink }}">{{ i18n "all" }}<span class="vh"> {{ $projects.Title }}</span></a></h2>
   <ul class="rows">
-    {{- range . }}
-    <li><a href="{{ .RelPermalink }}"><span class="row-title">{{ .LinkTitle }}</span>{{ with .Params.status }}<span class="row-meta">{{ . }}</span>{{ end }}{{ with .Description }}<span class="row-desc">{{ . }}</span>{{ end }}</a></li>
+    {{- range first 5 . }}
+    {{ partial "project-item.html" . }}
     {{- end }}
   </ul>
 </section>
 {{- end }}
-{{- end }}
 
-{{- /* Writing: a language without a blog section (e.g. before step 2.1) just says so. */}}
-{{- $posts := where site.RegularPages "Section" "blog" }}
-<section class="block"{{ with site.GetPage "/blog" }} aria-labelledby="writing-h"{{ end }}>
-  {{- with site.GetPage "/blog" }}
-  <h2 class="label section-h" id="writing-h"><span>{{ .Title }}</span><span>{{ len $posts }}</span></h2>
-  {{- end }}
-  {{- with first 5 $posts }}
+{{- /* Writing appears with the first published post, not as an empty list. */}}
+{{- with site.GetPage "/blog" }}
+{{- $blog := . }}
+{{- with first 5 .RegularPages }}
+<section class="block" aria-labelledby="writing-h">
+  <h2 class="label section-h" id="writing-h"><span>{{ $blog.Title }}</span><a href="{{ $blog.RelPermalink }}">{{ i18n "all" }}<span class="vh"> {{ $blog.Title }}</span></a></h2>
   <ul class="rows rows-posts">
     {{- range . }}
     {{ partial "post-item.html" . }}
     {{- end }}
   </ul>
-  {{- else }}
-  <p>{{ i18n "noPostsYet" }}</p>
-  {{- end }}
 </section>
+{{- end }}
+{{- end }}
 {{ end }}

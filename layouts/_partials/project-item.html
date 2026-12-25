@@ -1,0 +1,2 @@
+{{- /* One project row. "link" in front matter: the row goes there instead of to a page here. */}}
+<li><a href="{{ .Params.link | default .RelPermalink }}"><span class="row-title">{{ .LinkTitle }}</span>{{ with .Params.status }}<span class="row-meta">{{ . }}</span>{{ end }}{{ with .Description }}<span class="row-desc">{{ . }}</span>{{ end }}</a></li>

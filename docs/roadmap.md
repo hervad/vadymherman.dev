@@ -252,7 +252,15 @@ review and approve before publishing.
     length, code blocks without a language) instead of relying on review.
   - About page approved and published in the repository (2026-12-25); it goes online with 1.4.
     Home intro removed on purpose (2026-12-25): the site covers many subjects and About introduces you.
-    Left in 1.5: Projects page, first post, delete hello-world.
+  - Home and Projects rebuilt (2026-12-25, before 1.4 piece 5): the home page leads with a featured
+    project (`featured: true` + `featured.png`), then a list of projects, then posts once there are any.
+    New page `/projects/cursors/` with six themes; downloads stay on GitHub Releases. Pictures are
+    resized to WebP in two widths by `_partials/picture.html`. Sources: NN/g's homepage principles
+    (show real examples, not category names) and four personal sites, read through a summariser.
+    Left in 1.5: first post (proposed: how the cursor sizes were measured; needs the tags `windows`
+    and `cursors`), delete hello-world, WoW addons once there is something to link to, edit About.
+    Later, with the next Ansible run: Hugo's picture names (`_hu_<hash>.webp`) don't match the
+    Caddyfile's one-year cache rule, so browsers ask again on each visit (harmless).
 - [ ] **1.6 Security headers + SEO.** CSP (hashes for inline scripts), HSTS, Open Graph/Twitter
   meta, JSON-LD (Person, BlogPosting), sitemap check, robots.txt.
   - Done when: MDN HTTP Observatory A+, SSL Labs A+, Lighthouse 100 on all four categories.

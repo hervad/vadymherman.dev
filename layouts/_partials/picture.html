@@ -1,0 +1,6 @@
+{{- /* A picture in two widths; the browser picks one by screen. Call with (dict "img" <resource> "alt" "...").
+       Width and height are set so the page doesn't jump while it loads. "eager": visible at once, don't
+       wait. The full render hook for posts comes in step 2.3. */}}
+{{- $small := .img.Resize (printf "%dx webp q82" (math.Min 700 .img.Width | int)) }}
+{{- $large := .img.Resize (printf "%dx webp q82" (math.Min 1312 .img.Width | int)) }}
+<img src="{{ $small.RelPermalink }}" srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $large.RelPermalink }} {{ $large.Width }}w" sizes="(max-width: 44rem) 100vw, 41rem" width="{{ $large.Width }}" height="{{ $large.Height }}" alt="{{ .alt }}"{{ if not .eager }} loading="lazy"{{ end }}>

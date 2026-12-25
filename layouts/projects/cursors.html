@@ -1,0 +1,23 @@
+{{- /* The cursors page: themes come from front matter, the text below them from Markdown.
+       Files stay on GitHub Releases, which has the checksums and the download counter. */}}
+{{ define "main" }}
+{{- $page := . }}
+<article>
+  <header>
+    {{- with .Parent }}<p class="label"><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    <p class="lede">{{ .Description }}</p>
+  </header>
+  {{- range $i, $t := .Params.themes }}
+  {{- $repo := printf "%s/%s" site.Params.github .repo }}
+  <section class="theme-card" aria-labelledby="{{ .name | anchorize }}">
+    {{- partial "picture.html" (dict "img" ($page.Resources.Get .image) "alt" .alt "eager" (eq $i 0)) }}
+    <h2 id="{{ .name | anchorize }}">{{ .name }}</h2>
+    <p>{{ .desc }}</p>
+    <p class="actions"><a class="button" href="{{ $repo }}/releases/latest">{{ i18n "download" }}<span class="vh"> {{ .name }}</span></a> <a href="{{ $repo }}">{{ i18n "sourceCode" }}<span class="vh"> {{ .name }}</span></a></p>
+    <p class="meta">{{ i18n "artworkBy" }} <a href="{{ .source }}">{{ .by }}</a> · <span class="nowrap">{{ .license }}</span></p>
+  </section>
+  {{- end }}
+  {{ .Content }}
+</article>
+{{ end }}
