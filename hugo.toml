@@ -1,6 +1,6 @@
 # Hugo configuration. Read docs/architecture.md for the big picture.
 baseURL = "https://vadymherman.dev/"
-title = "Vadym Herman"
+title = "VH/dev"          # the site name: ends every page title; the author is in [params]
 
 # Every language lives under its own folder: /en/..., /pl/...
 # Configured from day one so adding Polish later never changes an existing URL.
