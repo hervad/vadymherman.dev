@@ -67,6 +67,10 @@ Self-hosted (no CDN), split by `unicode-range` so English pages never download P
 - **Build strip** (top): `BUILD <sha> · ORIGIN MAD · HUGO <version> · PROTO h3` and a green dot
   with "checks passed" (CI builds) or "local build". Only facts true at build time (decided
   2026-10-09); a real `PAGE <size>` can return with the compressed-size checks in step 2.7.
+- **Icon** (2026-12-25): V and H as one letter, the V's right arm is the H's left stem. Coral
+  `#f0562e` on transparent, the same in both themes: contrast 3.5:1 on a white tab, 4.1:1 on a dark one.
+  `static/favicon.svg`, and `favicon.png` (made from it) for search engines.
+- **Page titles:** `<page> | VH/dev`; home: `VH/dev: cursors, tools and notes`.
 - **Nav:** `VH/dev` mark left (slash in the accent), menu right, theme switch at the end.
 - **Home** (changed 2026-12-25): one featured project (picture, title, sentence, button), then
   "Things I made" (title, one-line description, status) and Writing (date column + title), which

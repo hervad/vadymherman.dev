@@ -1,5 +1,6 @@
 ---
-title: "About"
+title: "About Vadym Herman"
+linkTitle: "About"   # the short form for the menu
 description: "Vadym Herman, a software engineer in Kraków working on Linux and virtualization: what I do, what I build, and what I write about here."
 translationKey: "about"
 draft: false

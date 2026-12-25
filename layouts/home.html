@@ -1,6 +1,6 @@
 {{ define "main" }}
-{{- /* The name is in the title bar and the footer; here only screen readers and search engines get it. */}}
-<h1 class="vh">{{ site.Title }}</h1>
+{{- /* A heading for screen readers and search engines; sighted visitors see the featured project. */}}
+<h1 class="vh">{{ site.Title }}: {{ .Title }}</h1>
 {{- $projects := site.GetPage "/projects" }}
 {{- $all := slice }}{{ with $projects }}{{ $all = .Pages.ByWeight }}{{ end }}
 
