@@ -2,7 +2,7 @@
 title: "Hello, world"
 description: "Skeleton test post. Delete it once your first real post exists."
 date: 2026-10-07
-draft: false
+draft: true
 translationKey: "hello-world"
 tags: ["meta"]
 tested: ["Hugo 0.167.0", "Fedora 44"]

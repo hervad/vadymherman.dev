@@ -1,5 +1,4 @@
-# CI: build the site exactly like `make check` does on your laptop.
-# Deploy is added in step 1.4 (separate job, main branch only).
+# CI: build the site exactly like `make check` does on your laptop; on main, put it online.
 # Third-party actions are pinned to a full commit SHA (a tag can be moved, a SHA can't);
 # Dependabot (.github/dependabot.yml) opens a PR when a newer version is released.
 name: CI
@@ -15,7 +14,9 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # A newer push makes the old check of a pull request pointless. On main a run is never
+  # cancelled: it may be in the middle of a deploy.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   # Runs next to the build, not before it, so it adds no waiting time.
@@ -50,9 +51,51 @@ jobs:
           HUGO_PARAMS_BUILDSHA: ${{ github.sha }}
         run: make check
 
+      # Here and not in the deploy job: pull requests test it too, and the artifact below is
+      # exactly what goes to the server. brotli is part of GitHub's Ubuntu image.
+      - name: Pack pages as .br and .gz
+        run: make precompress
+
       - name: Upload built site
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: public
           path: public/
           retention-days: 7
+
+  # Puts the build online. Only on main, only when both jobs above passed.
+  deploy:
+    needs: [lint, build]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:              # opens the safe that holds DEPLOY_SSH_KEY; GitHub allows it for main only
+      name: production
+      url: https://vadymherman.dev/en/
+    concurrency:              # one change to the server at a time (rollback, piece 5, joins this group)
+      group: production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The files the build job checked, not a second build.
+      - name: Fetch the built site
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: public
+          path: public/
+
+      # Only this step sees the key. umask 077: the file is readable by its owner only, or ssh
+      # refuses it. printf adds the final newline that ssh needs and the secret may have lost.
+      - name: Upload and activate
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KEY_FILE: ${{ runner.temp }}/deploy_key
+        run: |
+          (umask 077; printf '%s\n' "$DEPLOY_SSH_KEY" > "$DEPLOY_KEY_FILE")
+          ./scripts/deploy.sh "$GITHUB_SHA"
+
+      - name: Smoke test
+        run: ./scripts/smoke-test.sh "$GITHUB_SHA"

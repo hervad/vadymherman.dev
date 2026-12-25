@@ -1,0 +1,5 @@
+# The production server's public host key: deploy.sh talks to no other server.
+# SHA256:Lmz0gb/BYBgEP7mbTjCDrHjzH5aKVn9uWp/rPqDOzto, compared with the OVH console on 2026-12-25.
+# A new server gets a new key: compare it on the console first, then replace the line.
+# vadymherman.dev:22 SSH-2.0-OpenSSH_9.9
+vadymherman.dev ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPtagfKi426xI8Dhk8D9s5J9AvSLSzlP9nGrs5PTW3Xw

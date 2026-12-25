@@ -2,7 +2,7 @@
 # so the "how do I build this?" answer never drifts.
 HUGO := ./.bin/hugo
 
-.PHONY: help tools lint-tools lint lint-lock tool-hashes fonts serve build check clean i18n-check ansible-deps ansible-check
+.PHONY: help tools lint-tools lint lint-lock tool-hashes fonts serve build check precompress clean i18n-check ansible-deps ansible-check
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2}'
@@ -38,6 +38,9 @@ check: ## Strict build: any Hugo warning (deprecations, missing templates, missi
 	@./scripts/fetch-fonts.sh --verify
 	@echo "Page weights (bytes, uncompressed):"
 	@find public -name '*.html' -printf '%s\t%p\n' | sort -rn | head -5
+
+precompress: ## Pack the built pages as .br and .gz (after make check; needs brotli)
+	./scripts/precompress.sh
 
 i18n-check: ## Every UI string key must exist in every language
 	python3 scripts/check-i18n.py
